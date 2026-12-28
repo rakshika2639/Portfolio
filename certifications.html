@@ -3,7 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Rakshika - Certifications & Credentials</title>
+    <title>Rakshika - Certifications &amp; Credentials</title>
+    <meta name="description" content="Browse Rakshika's professional certifications in cybersecurity, programming, and technology.">
+    <meta property="og:title" content="Rakshika - Certifications &amp; Credentials">
+    <meta property="og:description" content="Browse Rakshika's professional certifications in cybersecurity, programming, and technology.">
+    <meta property="og:image" content="https://rakshika2639.github.io/Portfolio/girl.webp">
+    <meta property="og:url" content="https://rakshika2639.github.io/Portfolio/certifications.html">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="assets/css/responsive.css">
     <script defer src="/_vercel/insights/script.js"></script>
@@ -346,6 +351,9 @@
             <li><a href="why-me.html"><i class="fas fa-lightbulb"></i><span>WHY ME</span></a></li>
             <li><a href="education.html"><i class="fas fa-graduation-cap"></i><span>EDUCATION</span></a></li>
             <li class="active"><a href="certifications.html"><i class="fas fa-award"></i><span>CERTIFICATIONS</span></a></li>
+
+                <li><a href="wrapped.html"><i class="fas fa-calendar-check"></i> <span>WRAPPED</span></a></li>
+
             <li><a href="experiences.html"><i class="fas fa-briefcase"></i><span>EXPERIENCES</span></a></li>
             <li><a href="projects.html"><i class="fas fa-code"></i><span>PROJECTS</span></a></li>
             <li><a href="achievement.html"><i class="fas fa-trophy"></i><span>ACHIEVEMENT</span></a></li>
@@ -364,7 +372,7 @@
 
         <div class="stats">
             <div class="stat-box">
-                <div class="stat-number" id="cert-count">21</div>
+                <div class="stat-number" id="cert-count">16</div>
                 <div class="stat-label">Certifications</div>
             </div>
             <div class="stat-box">
@@ -446,30 +454,6 @@
                 credential: "68766876650d3e7595f21457"
             },
             {
-                id: 5,
-                title: "Zoho Manage Engine",
-                issuer: "GeeksforGeeks",
-                category: "web",
-                date: "Dec 2025",
-                description: "Learn Zoho Manage Engine platform for IT operations management and infrastructure monitoring.",
-                tags: ["Zoho", "IT Management", "Operations"],
-                icon: "fa-cogs",
-                link: "https://www.geeksforgeeks.org/",
-                credential: "Show credential"
-            },
-            {
-                id: 6,
-                title: "MITRE ATT&CK",
-                issuer: "LetsDefend",
-                category: "security",
-                date: "Sep 2025",
-                description: "Comprehensive training on MITRE ATT&CK framework for threat intelligence and security operations.",
-                tags: ["MITRE", "Threat Analysis", "Framework"],
-                icon: "fa-database",
-                link: "https://www.letsdefend.io/",
-                credential: "Show credential"
-            },
-            {
                 id: 8,
                 title: "Google AI Essentials",
                 issuer: "Google",
@@ -516,30 +500,6 @@
                 icon: "fa-code",
                 link: "https://www.codio.com/",
                 credential: "IQ5ZGUW1DN70"
-            },
-            {
-                id: 12,
-                title: "Cyber Security Threats",
-                issuer: "Great Learning",
-                category: "security",
-                date: "Feb 2025",
-                description: "Comprehensive understanding of cyber security threats, vulnerabilities, and defense mechanisms.",
-                tags: ["Cybersecurity", "Threats", "Defense"],
-                icon: "fa-shield",
-                link: "https://www.greatlearning.in/",
-                credential: "Show credential"
-            },
-            {
-                id: 14,
-                title: "Types of Cyber Security",
-                issuer: "Great Learning",
-                category: "security",
-                date: "Jan 2025",
-                description: "Exploration of different types of cybersecurity including network, application, and information security.",
-                tags: ["Cybersecurity", "Security Types", "Defense"],
-                icon: "fa-shield-halved",
-                link: "https://www.greatlearning.in/",
-                credential: "Show credential"
             },
             {
                 id: 15,
@@ -599,18 +559,6 @@
                 tags: ["MATLAB", "Computing", "Programming"],
                 icon: "fa-chart-line",
                 link: "https://www.mathworks.com/",
-                credential: "Show credential"
-            },
-            {
-                id: 33,
-                title: "Cyber Forensics",
-                issuer: "Great Learning",
-                category: "security",
-                date: "Jan 2025",
-                description: "Comprehensive training in digital forensics, cybercrime investigation, and evidence collection.",
-                tags: ["Digital Forensics", "Cyber Forensic", "Cybercrime Investigation", "Cyber Forensics"],
-                icon: "fa-magnifying-glass",
-                link: "https://www.greatlearning.in/",
                 credential: "Show credential"
             },
             {
@@ -679,7 +627,7 @@
                     </div>
                     <div class="cert-title">${cert.title}</div>
                     <div class="cert-issuer">${cert.issuer}</div>
-                    <div class="cert-date">📅 ${cert.date}</div>
+                    <div class="cert-date">ðŸ“… ${cert.date}</div>
                     <div class="cert-desc">${cert.description}</div>
                     <div class="cert-tags">
                         ${cert.tags.map(tag => `<span class="cert-tag">${tag}</span>`).join('')}

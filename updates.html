@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Rakshika - Updates</title>
+    <meta name="description" content="Read the latest cybersecurity learning, project, and content updates from Rakshika.">
+    <meta property="og:title" content="Rakshika - Updates">
+    <meta property="og:description" content="Read the latest cybersecurity learning, project, and content updates from Rakshika.">
+    <meta property="og:image" content="https://rakshika2639.github.io/Portfolio/girl.webp">
+    <meta property="og:url" content="https://rakshika2639.github.io/Portfolio/updates.html">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+    <style>
+        :root {
+            --bg0: #0a0e17;
+            --bg1: #0d1117;
+            --panel: rgba(22, 27, 34, .78);
+            --border: #24313a;
+            --text: #c9d1d9;
+            --muted: #9fb3c8;
+            --brand: #58a6ff;
+            --accent: #00ffa7;
+        }
+
+        * { box-sizing: border-box; }
+        body {
+            display: flex;
+            min-height: 100vh;
+            margin: 0;
+            color: var(--text);
+            background:
+                radial-gradient(circle at 20% 30%, rgba(88, 166, 255, .08), transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(10, 247, 10, .06), transparent 50%),
+                linear-gradient(135deg, var(--bg0), var(--bg1));
+            overflow-x: hidden;
+        }
+        .sidebar {
+            width: 280px;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            display: flex;
+            flex-direction: column;
+            color: #fff;
+            background: linear-gradient(135deg, #0d1117 0%, #161b22 50%, #0d1117 100%);
+            border-right: 3px solid #30363d;
+            transform: perspective(1200px) rotateY(-3deg);
+            transform-origin: right center;
+            box-shadow: 8px 0 25px rgba(0, 0, 0, .6), inset -8px 0 25px rgba(0, 0, 0, .4), 0 0 60px rgba(88, 166, 255, .15);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+        }
+        .logo { padding: 30px 25px; text-align: center; border-bottom: 2px solid #30363d; }
+        .logo h1 {
+            margin: 0;
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            background: linear-gradient(90deg, var(--brand), #1f6feb);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .nav-menu { flex: 1; padding: 30px 0; overflow-y: auto; }
+        .nav-menu ul { list-style: none; margin: 0; padding: 0; }
+        .nav-menu a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 6px 12px;
+            padding: 14px 22px;
+            border-radius: 10px;
+            border-left: 4px solid transparent;
+            color: var(--text);
+            background: linear-gradient(135deg, rgba(33, 37, 43, .75), rgba(22, 27, 34, .75));
+            text-decoration: none;
+            transition: .25s;
+        }
+        .nav-menu i { width: 22px; text-align: center; }
+        .nav-menu a:hover { color: var(--brand); border-left-color: var(--brand); transform: translateY(-2px); }
+        .nav-menu .active a { color: var(--brand); border-left-color: var(--brand); background: linear-gradient(135deg, rgba(31, 111, 235, .25), rgba(88, 166, 255, .35)); }
+        .footer { padding: 18px; border-top: 2px solid #30363d; text-align: center; color: #8b949e; }
+        .footer a { color: var(--brand); text-decoration: none; }
+        #hamburger-toggle {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            padding: 6px;
+            border: 0;
+            background: transparent;
+            color: var(--text);
+            cursor: pointer;
+        }
+        #hamburger-toggle span { display: block; width: 20px; height: 2.5px; margin: 2px 0; background: var(--accent); }
+
+        .main {
+            flex: 1;
+            min-width: 0;
+            min-height: 100vh;
+            margin-left: 280px;
+            padding: 40px;
+        }
+        .title {
+            margin: 0 0 12px;
+            color: var(--accent);
+            font: 900 3rem/1.15 'Courier New', monospace;
+            letter-spacing: -1px;
+            text-shadow: 0 0 12px rgba(0, 255, 167, .45);
+            overflow-wrap: anywhere;
+        }
+        .subtitle { margin: 0 0 30px; color: var(--muted); font-size: 1.05rem; line-height: 1.6; }
+        .updates-list {
+            max-width: 920px;
+            margin: 0;
+            padding: 0 0 0 25px;
+            border-left: 1px solid rgba(0, 255, 167, .32);
+            list-style: none;
+        }
+        .update-item { position: relative; margin: 0 0 18px; }
+        .update-item::before {
+            position: absolute;
+            top: 23px;
+            left: -31px;
+            width: 11px;
+            height: 11px;
+            border: 2px solid var(--bg1);
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 12px rgba(0, 255, 167, .5);
+            content: "";
+        }
+        .update-card {
+            min-width: 0;
+            padding: 18px 20px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--panel), rgba(0, 255, 167, .035));
+            overflow-wrap: anywhere;
+        }
+        .update-date { margin: 0 0 8px; color: var(--accent); font: 700 .88rem/1.4 'Courier New', monospace; }
+        .update-card h2 { margin: 0 0 8px; color: var(--text); font-size: 1.2rem; line-height: 1.4; }
+        .update-card p { margin: 0; color: var(--muted); line-height: 1.65; }
+        .update-link { display: inline-block; margin-top: 12px; color: var(--brand); overflow-wrap: anywhere; }
+        .status-message { max-width: 920px; padding: 16px; border: 1px solid var(--border); border-radius: 8px; color: var(--muted); line-height: 1.6; }
+        .status-message[hidden] { display: none; }
+        .status-error { border-color: rgba(248, 81, 73, .55); color: #ffb4ad; }
+
+        @media (max-width: 768px) {
+            .sidebar { padding: 10px 16px; }
+            #hamburger-toggle { display: flex; flex-direction: column; }
+            .nav-menu.nav-open { top: 100%; }
+            .nav-menu.nav-open a span { display: inline; }
+            .main { padding: 88px 16px 24px; }
+            .title { font-size: clamp(2rem, 9vw, 2.6rem); }
+            .updates-list { padding-left: 20px; }
+            .update-item::before { left: -26px; }
+            .update-card { padding: 16px; }
+        }
+        @media (max-width: 420px) {
+            .main { padding-right: 12px; padding-left: 12px; }
+            .updates-list { padding-left: 17px; }
+            .update-item::before { left: -23px; }
+            .update-card { padding: 14px; }
+        }
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="logo"><h1>{Portfolio}</h1></div>
+        <button id="hamburger-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-navigation">
+            <span></span><span></span><span></span>
+        </button>
+        <nav class="nav-menu" id="site-navigation">
+            <ul>
+                <li><a href="index.html"><i class="fas fa-home"></i><span>HOME</span></a></li>
+                <li><a href="about.html"><i class="fas fa-user"></i><span>ABOUT</span></a></li>
+                <li><a href="why-me.html"><i class="fas fa-lightbulb"></i><span>WHY ME</span></a></li>
+                <li><a href="education.html"><i class="fas fa-graduation-cap"></i><span>EDUCATION</span></a></li>
+                <li><a href="certifications.html"><i class="fas fa-award"></i><span>CERTIFICATIONS</span></a></li>
+
+                <li><a href="wrapped.html"><i class="fas fa-calendar-check"></i> <span>WRAPPED</span></a></li>
+
+                <li><a href="experiences.html"><i class="fas fa-briefcase"></i><span>EXPERIENCES</span></a></li>
+                <li><a href="projects.html"><i class="fas fa-code"></i><span>PROJECTS</span></a></li>
+                <li><a href="achievement.html"><i class="fas fa-trophy"></i><span>ACHIEVEMENT</span></a></li>
+                <li><a href="contact.html"><i class="fas fa-envelope"></i><span>CONTACT</span></a></li>
+            </ul>
+        </nav>
+        <div class="footer">2025 <a href="https://github.com/rakshika2639">Rakshika</a></div>
+    </aside>
+
+    <main class="main">
+        <h1 class="title"># Updates</h1>
+        <p class="subtitle">Recent milestones, projects, and things I’m sharing along the way.</p>
+        <p id="updates-status" class="status-message" role="status" aria-live="polite">Loading updatesâ€¦</p>
+        <ol id="updates-list" class="updates-list" aria-label="Latest updates"></ol>
+    </main>
+
+    <script>
+        const statusMessage = document.getElementById('updates-status');
+        const updatesList = document.getElementById('updates-list');
+        const menuButton = document.getElementById('hamburger-toggle');
+        const navigation = document.getElementById('site-navigation');
+
+        menuButton.addEventListener('click', () => {
+            const isOpen = navigation.classList.toggle('nav-open');
+            menuButton.setAttribute('aria-expanded', String(isOpen));
+        });
+
+        function showError(message) {
+            statusMessage.textContent = message;
+            statusMessage.classList.add('status-error');
+            statusMessage.setAttribute('role', 'alert');
+            statusMessage.hidden = false;
+        }
+
+        function isValidUpdate(update) {
+            return update
+                && typeof update.date === 'string'
+                && /^\d{4}-\d{2}-\d{2}$/.test(update.date)
+                && Number.isFinite(Date.parse(`${update.date}T00:00:00Z`))
+                && typeof update.title === 'string'
+                && update.title.trim().length > 0
+                && typeof update.description === 'string'
+                && update.description.trim().length > 0
+                && (update.link === undefined || typeof update.link === 'string');
+        }
+
+        function appendUpdate(update) {
+            const item = document.createElement('li');
+            item.className = 'update-item';
+            const card = document.createElement('article');
+            card.className = 'update-card';
+
+            const date = document.createElement('p');
+            date.className = 'update-date';
+            date.textContent = new Intl.DateTimeFormat('en', {
+                month: 'short',
+                year: 'numeric',
+                timeZone: 'UTC'
+            }).format(new Date(`${update.date}T00:00:00Z`));
+
+            const title = document.createElement('h2');
+            title.textContent = update.title;
+            const description = document.createElement('p');
+            description.textContent = update.description;
+
+            card.append(date, title, description);
+            if (update.link) {
+                let linkUrl;
+                try {
+                    linkUrl = new URL(update.link, window.location.href);
+                } catch (_) {
+                    linkUrl = null;
+                }
+                if (linkUrl && (linkUrl.protocol === 'https:' || linkUrl.protocol === 'http:')) {
+                    const link = document.createElement('a');
+                    link.className = 'update-link';
+                    link.href = linkUrl.href;
+                    link.textContent = 'Read more';
+                    if (linkUrl.origin !== window.location.origin) {
+                        link.target = '_blank';
+                        link.rel = 'noopener noreferrer';
+                    }
+                    card.append(link);
+                }
+            }
+            item.append(card);
+            updatesList.append(item);
+        }
+
+        fetch('updates.json')
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Unable to load updates.');
+                }
+                return response.json();
+            })
+            .then(updates => {
+                if (!Array.isArray(updates) || updates.some(update => !isValidUpdate(update))) {
+                    throw new Error('The updates data is not in a valid format.');
+                }
+                const sortedUpdates = updates
+                    .map((update, index) => ({ update, index }))
+                    .sort((a, b) => Date.parse(`${b.update.date}T00:00:00Z`) - Date.parse(`${a.update.date}T00:00:00Z`) || a.index - b.index);
+                sortedUpdates.forEach(({ update }) => appendUpdate(update));
+                if (sortedUpdates.length) {
+                    statusMessage.hidden = true;
+                } else {
+                    statusMessage.textContent = 'There are no updates to display yet.';
+                }
+            })
+            .catch(error => {
+                if (error.message === 'The updates data is not in a valid format.') {
+                    showError('Updates could not be displayed because the data is invalid.');
+                    return;
+                }
+                showError('Updates could not be loaded. Please try again later.');
+            });
+    </script>
+</body>
+</html>

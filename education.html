@@ -4,6 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Rakshika - Education</title>
+  <meta name="description" content="Review Rakshika's academic background and education in cybersecurity and related fields.">
+  <meta property="og:title" content="Rakshika - Education">
+  <meta property="og:description" content="Review Rakshika's academic background and education in cybersecurity and related fields.">
+  <meta property="og:image" content="https://rakshika2639.github.io/Portfolio/girl.webp">
+  <meta property="og:url" content="https://rakshika2639.github.io/Portfolio/education.html">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="assets/css/responsive.css">
   <script defer src="/_vercel/insights/script.js"></script>
@@ -145,6 +150,9 @@
         <li><a href="why-me.html"><i class="fas fa-lightbulb"></i><span>WHY ME</span></a></li>
         <li class="active"><a href="education.html"><i class="fas fa-graduation-cap"></i><span>EDUCATION</span></a></li>
         <li><a href="certifications.html"><i class="fas fa-award"></i><span>CERTIFICATIONS</span></a></li>
+
+                <li><a href="wrapped.html"><i class="fas fa-calendar-check"></i> <span>WRAPPED</span></a></li>
+
         <li><a href="experiences.html"><i class="fas fa-briefcase"></i><span>EXPERIENCES</span></a></li>
         <li><a href="projects.html"><i class="fas fa-code"></i><span>PROJECTS</span></a></li>
         <li><a href="achievement.html"><i class="fas fa-trophy"></i><span>ACHIEVEMENT</span></a></li>
@@ -262,15 +270,15 @@
 
       const rows=[]; let cur=null;
       for(const l of sec){
-        const isStart=degreeRx.test(l)||yearRx.test(l)||/^[-•\u2022]/.test(l);
+        const isStart=degreeRx.test(l)||yearRx.test(l)||/^[-â€¢\u2022]/.test(l);
         if(isStart){ if(cur) rows.push(cur); cur={title:'',inst:'',period:'',desc:[]};
           const y=l.match(yearRx); if(y) cur.period=y[0].replace(/\s{2,}/g,' ').replace(/to/i,'–');
-          cur.title=l.replace(yearRx,'').replace(/^[-•\u2022]\s*/, '').trim();
+          cur.title=l.replace(yearRx,'').replace(/^[-â€¢\u2022]\s*/, '').trim();
           const inst=l.match(/\b(University|College|Institute|School|Academy)\b.*$/i); if(inst) cur.inst=inst[0].trim();
         } else if(cur){
           if(!cur.inst){ const inst2=l.match(/\b(University|College|Institute|School|Academy)\b.*$/i); if(inst2) cur.inst=inst2[0].trim(); }
           if(!cur.period){ const y2=l.match(yearRx); if(y2) cur.period=y2[0].replace(/\s{2,}/g,' ').replace(/to/i,'–'); }
-          cur.desc.push(l.replace(/^[-•\u2022]\s*/, ''));
+          cur.desc.push(l.replace(/^[-â€¢\u2022]\s*/, ''));
         }
       }
       if(cur) rows.push(cur);

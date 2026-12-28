@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Rakshika - Experiences</title>
+  <meta name="description" content="Discover Rakshika's professional, technical, and collaborative experiences.">
+  <meta property="og:title" content="Rakshika - Experiences">
+  <meta property="og:description" content="Discover Rakshika's professional, technical, and collaborative experiences.">
+  <meta property="og:image" content="https://rakshika2639.github.io/Portfolio/girl.webp">
+  <meta property="og:url" content="https://rakshika2639.github.io/Portfolio/experiences.html">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="assets/css/responsive.css">
   <script defer src="/_vercel/insights/script.js"></script>
@@ -98,6 +103,9 @@
       <li><a href="why-me.html"><i class="fas fa-lightbulb"></i><span>WHY ME</span></a></li>
       <li><a href="education.html"><i class="fas fa-graduation-cap"></i><span>EDUCATION</span></a></li>
       <li><a href="certifications.html"><i class="fas fa-award"></i><span>CERTIFICATIONS</span></a></li>
+
+                <li><a href="wrapped.html"><i class="fas fa-calendar-check"></i> <span>WRAPPED</span></a></li>
+
       <li class="active"><a href="experiences.html"><i class="fas fa-briefcase"></i><span>EXPERIENCES</span></a></li>
       <li><a href="projects.html"><i class="fas fa-code"></i><span>PROJECTS</span></a></li>
       <li><a href="achievement.html"><i class="fas fa-trophy"></i><span>ACHIEVEMENT</span></a></li>
@@ -165,12 +173,12 @@
 
       const items=[]; let cur=null;
       for(const l of sec){
-        const isStart=yearRx.test(l) || roleRx.test(l) || /^[\u2022•\-]/.test(l);
+        const isStart=yearRx.test(l) || roleRx.test(l) || /^[\u2022â€¢\-]/.test(l);
         if(isStart && (!cur || yearRx.test(l) || roleRx.test(l))){
           if(cur) items.push(cur);
           cur={role:'',company:'',period:'',bullets:[]};
           const y=l.match(yearRx); if(y) cur.period=y[0].replace(/\s{2,}/g,' ').replace(/to/i,'–');
-          const cleaned=l.replace(yearRx,'').replace(/^[-•\u2022]\s*/,'').trim();
+          const cleaned=l.replace(yearRx,'').replace(/^[-â€¢\u2022]\s*/,'').trim();
           // Split role at - or @ to capture company hints
           const parts=cleaned.split(/\s[@-]\s|\s-\s/);
           cur.role=(parts[0]||'').trim();
@@ -181,7 +189,7 @@
         } else if(cur){
           if(!cur.period){ const y2=l.match(yearRx); if(y2) cur.period=y2[0].replace(/\s{2,}/g,' ').replace(/to/i,'–'); }
           if(!cur.company){ const cm=l.match(new RegExp('.*?('+companyMarker.source+').*','i')); if(cm) cur.company=cm[0].trim(); }
-          if(/^[\u2022•\-]/.test(l)) cur.bullets.push(l.replace(/^[-•\u2022]\s*/,''));
+          if(/^[\u2022â€¢\-]/.test(l)) cur.bullets.push(l.replace(/^[-â€¢\u2022]\s*/,''));
         }
       }
       if(cur) items.push(cur);
